@@ -86,10 +86,28 @@ if ($LASTEXITCODE -ne 0 -or -not (Get-ChildItem $outDir -Filter "$Name.pbo.*.bis
 }
 
 Copy-Item (Join-Path $repo "mod.cpp") $modOut -Force
+Copy-Item (Join-Path $repo "meta.cpp") $modOut -Force
 
 $keysOut = Join-Path $modOut "Keys"
 New-Item -ItemType Directory -Path $keysOut -Force | Out-Null
 Copy-Item $publicKey $keysOut -Force
+
+# Normalize after packing: AddonBuilder can recreate the folder with lowercase casing.
+try {
+	$addonsDirectory = Get-ChildItem -LiteralPath $modOut -Directory | Where-Object { $_.Name -ieq "Addons" }
+	if (!$addonsDirectory) { throw "Addons directory was not produced" }
+	if ($addonsDirectory.Name -cne "Addons") {
+		$tempAddons = Join-Path $modOut "Addons-case-fix"
+		if (Test-Path $tempAddons) { throw "Temporary directory already exists: $tempAddons" }
+		Rename-Item -LiteralPath $addonsDirectory.FullName -NewName "Addons-case-fix" -ErrorAction Stop
+		Rename-Item -LiteralPath $tempAddons -NewName "Addons" -ErrorAction Stop
+	}
+	$addonsDirectory = Get-ChildItem -LiteralPath $modOut -Directory | Where-Object { $_.Name -ieq "Addons" }
+	if ($addonsDirectory.Name -cne "Addons") { throw "Addons directory casing verification failed" }
+} catch {
+	Write-Host "Could not finalize Addons directory: $_" -ForegroundColor Red
+	exit 1
+}
 
 $size = (Get-Item $pboPath).Length
 Write-Host "Build successful: $pboPath ($size bytes)" -ForegroundColor Green

@@ -40,6 +40,8 @@ A DayZ mod that can turn lethal hits into a timed near-death state. A player is 
 3. Add it to your launch parameters, for example `-mod=@LastWillToLive`. Clients need the same mod.
 4. Copy `keys\LastWillToLive.bikey` into your server's `keys` folder. If you repack the mod, sign the PBO with your own key and ship your own `.bikey` instead. Private keys (`.biprivatekey`) are never included.
 
+On Linux, preserve the packaged `Addons` folder name. The account running DayZ must have read and write access to the mod directories and read access to the files. DayZ can silently skip a mod when its directory is not writable. If an admin panel starts DayZ, check permissions for that panel's server account, not just the account that uploaded the files.
+
 Restart the server. On the first mission start it creates:
 
 ```
