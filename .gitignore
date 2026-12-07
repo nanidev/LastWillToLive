@@ -1,0 +1,13 @@
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.pbo
+*.bisign
+*.biprivatekey
+*.log
+build/
+# Private design notes and working files, not part of the released mod
+googleai_conversation.txt
+.github/copilot-instructions.md

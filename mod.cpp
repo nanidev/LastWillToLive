@@ -1,0 +1,10 @@
+name = "Last Will To Live";
+picture = "";
+logoSmall = "";
+logo = "";
+logoOver = "";
+tooltip = "Survive lethal hits into a timed near-death state with lodged bullets and bleeding.";
+overview = "Lethal damage puts players into a timed near-death state instead. Bullets can lodge in the body, moving with them can cause bleeding, and teammates can extract bullets, bandage, or revive. Every rule is configurable on the server. Enjoying the mod? Support the author: https://ko-fi.com/nanidev";
+action = "https://github.com/nanidev/LastWillToLive";
+author = "nanidev";
+version = "0.1.0";
